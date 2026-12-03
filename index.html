@@ -3963,6 +3963,36 @@ main section .h2:not(.hm-ing .h2),#looks h2,#reviews .h2{font-family:var(--fn);f
 /* +4 card: group shot of the four extra botanicals */
 .hm-ing.more img{width:68%;margin:2px auto 8px;object-fit:contain}
 .hm-ing.more ul{margin:0 0 14px}
+/* ---------- mega menu: a floating window under the header ---------- */
+.hdr .mega{background:transparent;border:0;overflow:visible;padding:12px var(--gx) 0;transform:none;pointer-events:none}
+.hdr.float .mega{padding-inline:12px}
+.hdr .mega.open{pointer-events:auto}
+.mega-win{max-width:1240px;margin:0 auto;background:#fff;border:2px solid var(--ink);border-radius:28px;box-shadow:7px 8px 0 var(--ink),0 40px 70px -30px rgba(14,59,59,.45);overflow:hidden;transform-origin:50% 0;transform:translateY(-10px) scale(.985);transition:transform .5s var(--spring)}
+.mega.open .mega-win{transform:none}
+.hdr .mega-in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.3fr);gap:26px;padding:28px 32px 26px}
+.hdr .mega h6{display:inline-flex;align-items:center;padding:3px 12px;margin-bottom:12px;border-radius:999px;background:var(--butter);border:1.5px solid var(--ink);color:var(--ink);font-size:var(--t-xs);font-weight:700;line-height:1.6}
+.hdr .mega ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.hdr .mega li a{display:flex;align-items:center;gap:11px;padding:7px 10px;margin-inline:-10px;border-radius:14px;font-family:var(--fd);font-size:16px;font-weight:600;line-height:1.5;color:var(--ink);transition:background-color .25s,color .25s}
+.hdr .mega li a::after{content:"";width:7px;height:7px;margin-inline-start:auto;border-inline-start:2px solid currentColor;border-bottom:2px solid currentColor;rotate:45deg;opacity:0;translate:6px 0;transition:opacity .25s,translate .3s var(--spring)}
+.hdr .mega li a:hover{background:#F1F8F7;color:var(--brand)}
+.hdr .mega li a:hover::after{opacity:1;translate:0 0}
+.hdr .mega li img,.hdr .mega li .ic{flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--ink);object-fit:cover;background:#fff}
+.hdr .mega li img.cut{object-fit:contain;background:#FBD0E1;padding:2px}
+.hdr .mega li .ic{display:grid;place-items:center;background:#E5F2F0;color:var(--ink)}
+.hdr .mega li .ic .i{width:17px;height:17px}
+.hdr .mega li .ic.q{background:var(--pop);color:#fff;font-weight:700;font-size:16px}
+.hdr .mega .promo{display:grid;grid-template-columns:140px minmax(0,1fr);gap:18px;align-items:center;padding:14px;background:var(--butter);border:2px solid var(--ink);border-radius:22px;box-shadow:4px 4px 0 var(--ink);transition:transform .35s var(--spring),box-shadow .35s var(--spring)}
+.hdr .mega .promo:hover{transform:translate(-2px,-3px);box-shadow:6px 7px 0 var(--ink)}
+.hdr .mega .promo .ph{position:relative;display:block}
+.hdr .mega .promo img{display:block;width:140px;height:140px;object-fit:cover;border-radius:16px;border:1.5px solid var(--ink)}
+.hdr .mega .promo .stk{position:absolute;top:-10px;inset-inline-start:-10px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;text-align:center;background:var(--pop);color:#fff;border:1.5px solid var(--ink);font-style:normal;font-size:11px;font-weight:700;line-height:1.3;rotate:-10deg}
+.hdr .mega .promo b{display:block;font-family:var(--fn);font-weight:400;font-size:24px;line-height:1.3;color:var(--ink)}
+.hdr .mega .promo small{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px;font-size:var(--t-xs);color:var(--ink)}
+.hdr .mega .promo .link{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 16px;border-radius:999px;background:var(--ink);color:#fff;font-size:var(--t-sm);font-weight:700;text-decoration:none}
+.hdr .mega .promo .link .i{width:15px;height:15px}
+.mega-foot{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 34px;padding:12px 24px;background:var(--ink);color:#fff;font-size:var(--t-sm);font-weight:500}
+.mega-foot span{display:inline-flex;align-items:center;gap:8px}
+.mega-foot .i{width:16px;height:16px;color:var(--butter)}
 </style>
 </head>
 <body>
@@ -4048,14 +4078,26 @@ main section .h2:not(.hm-ing .h2),#looks h2,#reviews .h2{font-family:var(--fn);f
     <div class="wrap"><label class="srch-f"><svg class="i"><use href="#search"/></svg><input type="search" id="mSrchIn" placeholder="ابحثي عن منتج: ماسك، زيت، شفاه" aria-label="بحث في المتجر"></label><div class="sugg" id="sugg2"></div></div>
   </div>
   <div class="mega" id="mega" role="region" aria-label="تسوّقي">
-    <div class="wrap mega-in">
-      <div><h6>الأكثر طلبًا</h6><ul>
-        <li><a href="#top">الأكثر مبيعًا</a></li><li><a href="#buy" data-pick="mask2">عبوتان ماسك الطوارئ</a></li><li><a href="#duo">الروتين المتكامل</a></li><li><a href="#reviews">تجارب العميلات</a></li></ul></div>
-      <div><h6>حسب المنتج</h6><ul>
-        <li><a href="#top">ماسك الطوارئ</a></li><li><a href="#more">زيت الثوم الأسود الكوري</a></li><li><a href="#">كب كيك ليبز</a></li></ul></div>
-      <div><h6>حسب حالة الشعر</h6><ul>
-        <li><a href="#results">تالف ومتقصف</a></li><li><a href="#results">مصبوغ</a></li><li><a href="#results">محروق من الحرارة</a></li><li><a href="#more">تساقط وفراغات</a></li></ul></div>
-      <a href="#top" class="promo"><img src="assets/hero.jpg" alt=""><div><b>ماسك الطوارئ</b><small><span class="stars" data-stars="5"></span>4.9 · 556 تقييمًا</small><span class="link">تسوّقي الآن</span></div></a>
+    <div class="mega-win">
+      <div class="mega-in">
+        <div class="mg-col"><h6>الأكثر طلبًا</h6><ul>
+          <li><a href="#more"><span class="ic"><svg class="i"><use href="#star"/></svg></span>الأكثر مبيعًا</a></li>
+          <li><a href="#offers"><span class="ic"><svg class="i"><use href="#bag"/></svg></span>عبوتان ماسك الطوارئ</a></li>
+          <li><a href="#offers"><span class="ic"><svg class="i"><use href="#gift"/></svg></span>الروتين المتكامل</a></li>
+          <li><a href="#reviews"><span class="ic"><svg class="i"><use href="#badge"/></svg></span>تجارب العميلات</a></li></ul></div>
+        <div class="mg-col"><h6>حسب المنتج</h6><ul>
+          <li><a href="#more"><img class="cut" src="assets/v5/prod/mask.png" alt="" loading="lazy">ماسك الطوارئ</a></li>
+          <li><a href="#more"><img class="cut" src="assets/v5/prod/oil.png" alt="" loading="lazy">زيت الثوم الأسود الكوري</a></li>
+          <li><a href="#more"><img class="cut" src="assets/v5/prod/lips.png" alt="" loading="lazy">كب كيك ليبز</a></li>
+          <li><a href="#offers"><img class="cut" src="assets/v5/prod/routine.png" alt="" loading="lazy">الباكجات والعروض</a></li></ul></div>
+        <div class="mg-col"><h6>حسب حالة الشعر</h6><ul>
+          <li><a href="#results"><img src="assets/hp-frizz-as.jpg" alt="" loading="lazy">مموّج ومنفوش</a></li>
+          <li><a href="#results"><img src="assets/hp-dyedmg-as.jpg" alt="" loading="lazy">متضرر من الصبغة</a></li>
+          <li><a href="#results"><img src="assets/hp-dry-as.jpg" alt="" loading="lazy">جاف ومتخشب</a></li>
+          <li><a href="#quiz"><span class="ic q">؟</span>مو متأكدة؟ سوّي الاختبار</a></li></ul></div>
+        <a href="#more" class="promo"><span class="ph"><img src="assets/v5/shots/mask-a.jpg" alt="" loading="lazy"><em class="stk">الأكثر<br>مبيعًا</em></span><span class="tx"><b>ماسك الطوارئ</b><small><span class="stars" data-stars="5"></span>4.9 · 556 تقييمًا</small><span class="link">تسوّقي الآن<svg class="i"><use href="#arrow"/></svg></span></span></a>
+      </div>
+      <div class="mega-foot"><span><svg class="i"><use href="#truck"/></svg>شحن مجاني فوق 199 ريال</span><span><svg class="i"><use href="#gift"/></svg>خصم 17% بكود YB</span><span><svg class="i"><use href="#lock"/></svg>قسّطيها مع تابي وتمارا</span></div>
     </div>
   </div>
 </header>
